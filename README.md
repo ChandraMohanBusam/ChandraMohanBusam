@@ -1,18 +1,17 @@
 # Hi, I'm Chandra Mohan Busam 👋
 
-**Principal .NET Full Stack Engineer | AI Engineer**
+**Lead AI Full Stack Engineer | Solution Architecture | .NET, Python, Angular, Blazor | Azure, AWS**
 
-St. Louis, MO &nbsp;|&nbsp; +1 636-233-2009 &nbsp;|&nbsp; chandramohan.net@gmail.com
+St. Louis, MO &nbsp;|&nbsp; chandramohan.net@gmail.com
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-chandramohanbusam-0077B5?style=flat&logo=linkedin)](https://www.linkedin.com/in/chandramohanbusam/)
 [![Email](https://img.shields.io/badge/Email-chandramohan.net%40gmail.com-D14836?style=flat&logo=gmail)](mailto:chandramohan.net@gmail.com)
-![Open to Work](https://img.shields.io/badge/Open%20to%20Work-AI%20Engineer%20%7C%20Senior%2FLead%20Full%20Stack%20Engineer-16a34a?style=flat)
 
 ---
 
 ## About Me
 
-I build production AI systems: LangChain agents, MCP servers, LangGraph orchestrators, RAG pipelines, and GPT-4o integrations that solve real operational problems. Every AI project here either runs in production or is directly derived from production work.
+I build production AI systems: LangChain agents, MCP servers, LangGraph orchestrators, RAG pipelines, and GPT-4o integrations that solve real operational problems. Several of these projects are generic versions of systems I built for production use.
 
 20+ years of backend and infrastructure depth in .NET/C#, Azure, AWS, distributed systems, and healthcare SaaS gives me the foundation to ship AI systems that are reliable, cost-aware, and maintainable, not just demos.
 
@@ -65,6 +64,23 @@ I build production AI systems: LangChain agents, MCP servers, LangGraph orchestr
 
 ---
 
+### 🔗 [multi-agent-healthcare-workflow](https://github.com/ChandraMohanBusam/multi-agent-healthcare-workflow)
+> Five LangGraph agents that automate healthcare intake, insurance eligibility, triage, and notifications.
+
+A supervisor routes each request between compiled LangGraph subgraphs, with a config-driven human review step during triage and automatic rollback on failure. Runs in simulation mode without a database, or against real MySQL.
+
+**Key design decisions:**
+- Role-based tool scoping: no agent can access another agent's tools
+- Human-in-the-loop controlled by agent_config.json, not hardcoded
+- Failed branches route to a rollback node
+- Redis session memory with an in-memory fallback
+
+**Stack:** LangGraph | LangChain | GPT-4o | Python | MySQL | Redis | Docker | pytest
+
+[![View Repo](https://img.shields.io/badge/View-Repository-1a2744?style=flat&logo=github)](https://github.com/ChandraMohanBusam/multi-agent-healthcare-workflow)
+
+---
+
 ### 🔗 [mcp-composition-demo](https://github.com/ChandraMohanBusam/mcp-composition-demo)
 > Four specialized MCP servers composed into one deployment pipeline using LangGraph orchestration.
 
@@ -85,15 +101,14 @@ FastMCP mount pattern with config-driven notification routing, Redis session mem
 ### 🔗 [mcp-dynamic-tool-loader](https://github.com/ChandraMohanBusam/mcp-dynamic-tool-loader)
 > **93% token reduction** by loading only the tools an agent needs, not all 17 at once.
 
-Three specialized FastMCP servers (Travel, Finance, Healthcare) expose 17 tools total. A LangGraph orchestrator inspects the incoming request and loads only the relevant server at runtime, dropping context from ~3,400 tokens per request to under 250. Demonstrates that selective tool loading is a viable production strategy for cost control in multi-domain agent deployments.
+Three FastMCP servers (Jira, GitHub, Notify) expose 17 tools. A LangGraph agent finds the tools relevant to each request and loads only those, cutting tool schemas from about 1,573 tokens to about 110 per query on average.
 
 **Key design decisions:**
-- Intent classifier routes to one of three domain servers before any tool call is made
-- Each server runs independently with its own Bearer token auth and structured JSON logging
-- LangGraph state tracks which server was loaded, enabling clean audit trails per session
-- Benchmark harness measures token count per request across both loading strategies for direct comparison
+- FAISS search matches each request to relevant tools before any schema reaches the model
+- Static and dynamic loading run side by side for direct comparison
+- Benchmark measures tokens, latency, and tool selection accuracy per query
 
-**Stack:** FastMCP | LangGraph | Python | Docker | pytest | Bearer Auth | Structured JSON Logging
+**Stack:** FastMCP | LangGraph | FAISS | FastAPI | Python | Docker | pytest
 
 [![View Repo](https://img.shields.io/badge/View-Repository-1a2744?style=flat&logo=github)](https://github.com/ChandraMohanBusam/mcp-dynamic-tool-loader)
 
@@ -203,13 +218,13 @@ A public Event Gateway forwards transaction events to an internal Account Servic
 ### MdTutor.ai RAG Pipeline
 > AI-powered virtual tutor for medical school students built for a healthcare education platform.
 
-Built the data pipeline and RAG infrastructure. Scraped and vectorized medical textbooks from ClinicalKey and LWW Health Library into Pinecone using Playwright. Chunked content with careful attention to context boundaries, generated OpenAI embeddings, and stored vectors in Pinecone for semantic retrieval. Vectorized Kaltura video SRT files for video content search.
+Built the data pipeline and RAG infrastructure, with automated content ingestion in Python. Chunked content with careful attention to context boundaries, generated OpenAI embeddings, and stored vectors in Pinecone for semantic retrieval. Added video transcript search, and built an evaluation harness measuring retrieval quality with NDCG@10, MRR, and Recall@K.
 
-**Stack:** Python | Playwright | Pinecone | OpenAI Embeddings | RAG | Tavus.io | Kaltura
+**Stack:** Python | Pinecone | OpenAI Embeddings | RAG | RAG Evaluation
 
 ---
 
-### SaaS Central Analyzr
+### Student Analytics Platform
 > Multi-partner SaaS analytics platform serving medical school programs across multiple institutions.
 
 Built the full analytics platform including USMLE gap analysis, PEV scores, pass prediction, and video engagement tracking. Implemented CQRS pattern for dashboard data reads, workflow queue processing, and bell curve visualizations.
@@ -247,15 +262,12 @@ I document real problems I solve, not tutorials. Recent LinkedIn posts:
 - Building production AI systems with MCP, LangGraph, and multi-agent orchestration patterns
 - Exploring Agent-to-Agent (A2A) protocol for multi-agent coordination, with a dedicated project in progress
 - Expanding RAG pipeline expertise: chunking strategies, OpenAI embeddings, Pinecone, retrieval optimization
-- Open to remote and hybrid opportunities
 
 ---
 
 ## 📬 Get in Touch
 
-I am actively looking for AI Engineer and Senior/Lead Software Engineer roles where I can apply production AI engineering experience. If you are building something interesting with LLMs, agents, or AI automation, I would love to connect.
+If you are building something interesting with LLMs, agents, or AI automation, I would love to connect.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://linkedin.com/in/chandramohanbusam)
 [![Email](https://img.shields.io/badge/Email-EA4335?style=flat&logo=gmail&logoColor=white)](mailto:chandramohan.net@gmail.com)
-
-📞 +1 636-233-2009
